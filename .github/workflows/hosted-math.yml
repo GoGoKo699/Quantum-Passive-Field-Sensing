@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: passive-field-hosted-${{ github.event.pull_request.number }}
+  group: merlin-release-hosted-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: '22c48acfe8d8d6c30bfb74bd927c5e8c2916a324'
+      CAPTURE_REVISION: '25cfff6380e2f07bf921f97265758ee40d45877c'
       HELPER_URL: https://raw.githubusercontent.com/GoGoKo699/Entanglement-Assistance-Output-Limits/ae79fb2bf56f12c8171100d676b771e635a5013f/verification/hosted_math
     steps:
       - name: Check out the pinned scientific source
@@ -49,7 +49,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
           node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
-      - name: Probe the calibration proof at both widths
+      - name: Probe the scientific proof at both widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           node "$RUNNER_TEMP/hosted-helpers/probe_hosted_math.cjs" \
@@ -65,14 +65,19 @@ jobs:
             --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY"
             --revision "$CAPTURE_REVISION"
           )
-          if "${capture[@]}" --output "$evidence/first"; then
-            exit 0
-          fi
-          if python3 -c 'import json, pathlib, sys; failures = json.loads(pathlib.Path(sys.argv[1]).read_text())["failures"]; sys.exit(0 if failures and all(item["category"] == "transport_failure" for item in failures) else 1)' "$evidence/first/capture-state.json"; then
-            "${capture[@]}" --resume-from "$evidence/first" --output "$evidence/resumed"
-          else
-            exit 1
-          fi
+          resume=()
+          for attempt in 1 2 3 4 5 6; do
+            output="$evidence/attempt-$attempt"
+            if "${capture[@]}" "${resume[@]}" --output "$output"; then
+              exit 0
+            fi
+            if ! python3 -c 'import json, pathlib, sys; failures = json.loads(pathlib.Path(sys.argv[1]).read_text())["failures"]; sys.exit(0 if failures and all(item["category"] == "transport_failure" for item in failures) else 1)' "$output/capture-state.json"; then
+              exit 1
+            fi
+            resume=(--resume-from "$output")
+            sleep 15
+          done
+          exit 1
       - name: Retain the captures and comparison reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
