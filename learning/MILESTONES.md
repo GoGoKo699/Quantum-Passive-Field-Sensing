@@ -238,10 +238,10 @@ M06, M13, M27, M28. Matching the actual phase profiles gives a lower bound for e
 
 [Fixed-aperture calibration](../science/calibration.md) · [Phase and control errors](../science/robustness.md)
 
-### M30 Why does the curvature floor have coefficient 64?
+### M30 What fixes the exact calibration floor at each degree?
 
-Use the maximum deviation of the monic quadratic residual on the aperture to derive the lower constant. Explain how the high-gap four-site stencils approach it and how coarse estimates select the correct phase branch. State when the constant applies.
+Use the uniform norm of the shifted monic Chebyshev polynomial to derive the two-field lower bound. Explain how interpolation and equal-power-sum classes replace real weights with signed binary sites, and why the coarse estimates must select the fine phase branch. Check the six-site cubic stencil and state the limit in which the constant applies.
 
-M15, M19, M22, M27–M29. This connects the calibration-dominated asymptotic to explicit sensing resources and the global parameter range.
+M15, M19, M22, M27–M29. This connects the indistinguishable exposures to an attaining receiver on the same aperture.
 
-[Fixed-aperture calibration](../science/calibration.md)
+[Sharp calibration floor](../science/calibration-floor.md) · [Four-site curvature proof](../science/calibration.md#the-exact-systematic-floor-for-curvature)
