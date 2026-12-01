@@ -33,4 +33,4 @@ With physical coordinates $`x_j=j/(N-1)`$ and a target term $`\beta x_j^d`$, the
 
 The comparison charges $`N`$ parallel sensor uses of a fixed duration. Joint preparation and readout are separate control resources. The [imperfection analysis](robustness.md) treats phase deviations and gate costs.
 
-A [separate fixed-aperture result](calibration.md) gives a matching depth-dependent risk under bounded systematic site shifts. It uses a fixed interval for the physical coefficient and scores ordinary squared error.
+A [separate fixed-aperture result](calibration.md) gives a matching depth-dependent risk under bounded systematic site shifts. It uses a fixed interval for the physical coefficient and scores ordinary squared error. The [sharp calibration floor](calibration-floor.md) gives the leading risk constant when those shifts dominate the statistical error.

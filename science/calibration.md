@@ -88,6 +88,8 @@ For sufficiently small $`\delta`$, the gradients are admissible and $`|P_\pm'|\g
 
 ## The exact systematic floor for curvature
 
+The [general calibration-floor theorem](calibration-floor.md) gives the sharp coefficient at every fixed degree. The quadratic case also has the following direct four-site construction.
+
 For $`d=2`$ and a fixed $`I`$, along any sequence with $`\epsilon\to0`$ and $`A=\epsilon\sqrt{Nk}\to\infty`$ in the additive site-phase model,
 
 ```math
