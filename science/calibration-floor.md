@@ -42,7 +42,7 @@ Put $`T=\lfloor N/A^{1/4}\rfloor`$ and $`L=\lfloor(N-Tp^{d+1})/D\rfloor`$. At no
 q_i L+T r+s,\qquad r\text{ in the selected classes at node }i.
 ```
 
-Assign them sign $`\operatorname{sgn}(a_i)`$. The two stencil words occupy respectively the negative and positive sites. Within each cluster the index determines both $`r`$ and $`s`$. The clusters occupy $`o(N)`$ consecutive index positions per node and lie a distance of order $`N`$ apart for sufficiently large $`N`$. Consequently all $`T`$ stencils are disjoint. Their indices lie in the array because $`D L+Tp^{d+1}-1\le N-1`$.
+Assign them sign $`\mathrm{sgn}(a_i)`$. The two stencil words occupy respectively the negative and positive sites. Within each cluster the index determines both $`r`$ and $`s`$. The clusters occupy $`o(N)`$ consecutive index positions per node and lie a distance of order $`N`$ apart for sufficiently large $`N`$. Consequently all $`T`$ stencils are disjoint. Their indices lie in the array because $`D L+Tp^{d+1}-1\le N-1`$.
 
 To evaluate the signed moment of order $`\ell\le d`$, expand $`(q_i L+T r+s)^\ell`$ in powers of $`q_i L`$. The equal power sums make the factor from $`T r+s`$ common to all the residue classes. After summing nodes, terms with a power of $`q_i`$ below $`d`$ vanish by the interpolation identities. This leaves zero for every normalized lower moment and the same positive order-$`d`$ charge for each translation,
 
