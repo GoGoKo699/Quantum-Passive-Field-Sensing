@@ -11,6 +11,10 @@
 
 The robust receiver uses groups of translated stencils. Neighboring Fourier levels differ on one stencil, so a small systematic phase bias remains small even when the probe coherently spans many sites. In the proof’s 1,024-sensor curvature example, depth 128 with site shifts up to 0.01 radians attains worst-case mean-square error below 0.04911. Ideal-phase separable probes with the same sensor count, arbitrary joint readout and unknown lower moments have error above 0.06364.
 
+## Neighboring phase errors
+
+With random site errors given by differences of independent unit Gaussians plus independent noise of variance σ², contiguous groups of stencils attain mean-square error of order 1/(Nk) + σ²/N. The gradient terms telescope to two boundary variables per column. [Neighboring phase errors](science/gradient-noise.md)
+
 ## Science
 
 Read the [fixed-aperture calibration proof](science/calibration.md) for the robust receiver, the position-error converse, and the curvature benchmark. The [sharp calibration floor](science/calibration-floor.md) explains why Chebyshev extrema determine the systematic error and how distinct binary sites realize the needed interpolation weights. It includes a six-site cubic stencil. The [ideal model](science/model.md), [minimax proof](science/minimax.md) and [array construction](science/arithmetic.md) give the full-circle result. The [eight-qubit example](science/example.md) realizes three consecutive charges and a four-outcome readout with exact loss $`1-1/\sqrt2`$. The [phase and control analysis](science/robustness.md) gives the performance of the nominal-lattice decoder and discusses implementation costs. See the [primary-source comparison](references/RELATED_WORK.md) for the inherited phase and spatial sensing methods.
@@ -23,6 +27,7 @@ The [learning route](learning/README.md) pairs Tóth and Apellaniz’s metrology
 python3 verification/run_checks.py
 python3 verification/check_calibration.py
 python3 verification/check_calibration_floor.py
+python3 verification/check_gradient_noise.py
 ```
 
 ## Purpose and contact
