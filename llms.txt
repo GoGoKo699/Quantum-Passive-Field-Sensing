@@ -17,3 +17,6 @@
 
 - [Learning guide](learning/README.md): one educational anchor, bridge, and milestone map.
 - [Verification](verification/README.md): run the deterministic finite checks with Python 3.
+
+- [Neighboring phase errors](science/gradient-noise.md) — With random site errors given by differences of independent unit Gaussians plus independent noise of variance σ², contiguous groups of stencils attain mean-square error of order 1/(Nk) + σ²/N. The gradient terms telescope to two boundary variables per column.
+- [Finite check](verification/check_gradient_noise.py) — Python 3.10+ checks exact moment cancellation and variances through degree five. Omitting a guard makes successive groups share noise indices.

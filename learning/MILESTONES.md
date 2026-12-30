@@ -245,3 +245,5 @@ Use the uniform norm of the shifted monic Chebyshev polynomial to derive the two
 M15, M19, M22, M27–M29. This connects the indistinguishable exposures to an attaining receiver on the same aperture.
 
 [Sharp calibration floor](../science/calibration-floor.md) · [Four-site curvature proof](../science/calibration.md#the-exact-systematic-floor-for-curvature)
+
+**Extension of M30.** Compare an indistinguishable systematic shift with a random difference field. Track the variance left at stencil boundaries, explain the guard offset and recover the cost of a wrong phase lift at each scale. [Read the extension](../science/gradient-noise.md)

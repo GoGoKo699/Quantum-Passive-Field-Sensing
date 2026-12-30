@@ -9,3 +9,7 @@
 7. [Phase and control errors](robustness.md) derives the nominal-lattice decoder’s exact phase response and quantifies its sensitivity to site errors and gate costs.
 
 [Related work](../references/RELATED_WORK.md) · [Verification](../verification/README.md) · [Learning](../learning/README.md)
+
+## Neighboring phase errors
+
+With random site errors given by differences of independent unit Gaussians plus independent noise of variance σ², contiguous groups of stencils attain mean-square error of order 1/(Nk) + σ²/N. The gradient terms telescope to two boundary variables per column. [Neighboring phase errors](gradient-noise.md)

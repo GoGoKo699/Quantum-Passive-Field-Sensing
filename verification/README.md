@@ -29,3 +29,7 @@ Further integer checks verify translated finite-difference stencils for degrees 
 The calibration check verifies the packed equal-gap stencils, compares Fourier moments against finite outcome distributions and certifies the 1,024-site curvature benchmark with rational bounds. The [calibration proof](../science/calibration.md) gives the uniform minimax laws and the curvature constant beyond these finite checks.
 
 The sharp-floor check verifies indistinguishable field pairs and their leading coefficient separations at degrees one through eight. It checks the equal-power-sum classes, exact cancellation, normalized charges and disjoint binary-site packing at degrees one through four. A separate six-site cubic calculation approaches squared bias factor 1024 as the array grows. A deterministic phase-lift check crosses multiple phase branches and checks that clipping preserves the stated error bound. The [sharp-floor proof](../science/calibration-floor.md) establishes the asymptotic calibration constant for every fixed degree.
+
+## Neighboring phase errors
+
+From the repository root run `python3 verification/check_gradient_noise.py`. Python 3.10+ checks exact moment cancellation and variances through degree five. Omitting a guard makes successive groups share noise indices. [Proof](../science/gradient-noise.md)
